@@ -101,6 +101,24 @@ Dashboard: `http://localhost:5173`
 - `GET /validation/cross-plot`
 - `POST /open-data/weather`
 
+## Real-World LUCAS Benchmark
+
+The repository includes a reproducible retrospective benchmark pipeline for the European Commission JRC / ESDAC **LUCAS 2015 TOPSOIL** dataset, DOI `10.2905/JRC.FKE6470`.
+
+Raw LUCAS files require registration/licensing and are not redistributed in this public repository. Place an authorised local copy under:
+
+```text
+data/external/lucas2015/
+```
+
+Then run:
+
+```bash
+PYTHONPATH=. .venv/bin/python -m benchmark.real_lucas.run_benchmark
+```
+
+The benchmark produces dataset audit, leakage audit, spatial hold-out validation, leave-one-country-out transfer metrics, split conformal diagnostics, proposal text and figures under `docs/real_benchmark/`. If the raw LUCAS dataset is absent, the script writes explicit pending/missing-data reports and does not fabricate metrics.
+
 ## Model and Uncertainty
 
 Model version: `SOC-RF-v0.2`

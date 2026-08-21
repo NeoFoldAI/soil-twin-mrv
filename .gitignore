@@ -8,6 +8,8 @@ frontend/dist/
 frontend/tsconfig.tsbuildinfo
 
 data/demo/*.sqlite
+data/external/lucas2015/*
+!data/external/lucas2015/.gitkeep
 
 .DS_Store
 .env
