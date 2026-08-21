@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .config import DATA_DIR, DOCS_DIR, SELECTED_COUNTRIES
+from .config import DATA_DIR, DOCS_DIR, ROOT, SELECTED_COUNTRIES
 from .evaluate import run_benchmark, write_json
 from .features import agricultural_subset, leakage_table, normalise_lucas, trails_country_subset
 from .io import LucasDataMissing, find_primary_lucas_table
@@ -32,8 +32,12 @@ def main() -> int:
     subset_note = "agricultural" if primary is agri else "all selected-country records"
     leakage = leakage_table(raw)
     results, features = run_benchmark(primary)
+    try:
+        raw_file_used = str(raw_path.relative_to(ROOT))
+    except ValueError:
+        raw_file_used = str(raw_path)
     results.update({
-        "raw_file_used": str(raw_path),
+        "raw_file_used": raw_file_used,
         "selected_countries": SELECTED_COUNTRIES,
         "raw_records": int(len(raw)),
         "selected_country_records": int(len(selected)),

@@ -1,6 +1,6 @@
 # Limitations
 
-- Raw LUCAS data requires registration/licensing and is intentionally excluded from the public repository.
-- Until an authorised local copy is provided, no real-data metrics can be computed.
-- The future benchmark will be retrospective and independent, not TRAILS4SOIL Living Lab field validation.
-- Agricultural subset mapping depends on official land-cover/use descriptions; category codes are not guessed.
+- This is a retrospective benchmark on public LUCAS observations, not TRAILS4SOIL Living Lab validation.
+- Performance depends on which authorised LUCAS ancillary covariates are available locally.
+- Agricultural subset derivation depends on official land-cover/use descriptions; category codes are not guessed.
+- Conformal coverage is retrospective for this benchmark population and should not be interpreted as regulatory MRV certification.

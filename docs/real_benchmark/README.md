@@ -1,23 +1,38 @@
 # Real-World LUCAS Benchmark
 
-Status: **not yet computed** because the licensed raw LUCAS 2015 TOPSOIL dataset is not present locally.
+This folder contains reproducibility instructions, audit reports, leakage audit, benchmark results and proposal-ready figures for the retrospective LUCAS 2015 TOPSOIL benchmark.
 
-Expected local folder:
+Official source: European Commission JRC / ESDAC LUCAS 2015 TOPSOIL, DOI `10.2905/JRC.FKE6470`.
+
+Raw LUCAS files are licensed/registration-controlled and are intentionally excluded from the public repository. The benchmark expects an authorised local copy under:
 
 ```text
-/Users/westerops/Documents/TRAILS4SOIL/data/external/lucas2015
+data/external/lucas2015/
 ```
 
-The raw dataset requires registration/licensing and must not be committed or redistributed. Place an authorised copy of the LUCAS 2015 TOPSOIL table under the expected folder, then run:
+Re-run the benchmark with:
 
 ```bash
 PYTHONPATH=. .venv/bin/python -m benchmark.real_lucas.run_benchmark
 ```
 
-Official source: European Commission JRC / ESDAC LUCAS 2015 TOPSOIL, DOI `10.2905/JRC.FKE6470`.
+## Current Computed Run
 
-Message from loader:
+- Raw records: 21859
+- Selected-country records: 7936
+- Primary subset: agricultural (4980 records)
+- Spatial hold-out test records: 1694
+- Random Forest MAE/RMSE/R2: 10.365 / 24.6572 / 0.3515
+- Split conformal empirical coverage: 0.9681 at 95% nominal coverage
 
-```text
-No LUCAS raw tables found in /Users/westerops/Documents/TRAILS4SOIL/data/external/lucas2015. Place authorised LUCAS 2015 TOPSOIL files here; raw files are ignored by git.
-```
+## Files
+
+- `lucas_dataset_audit.md`: dataset, filtering and country-count audit.
+- `leakage_audit.md`: accepted/rejected/diagnostic-only predictor decisions.
+- `methodology.md`: modelling and validation protocol.
+- `results.md`: benchmark metrics.
+- `limitations.md`: interpretation limits and disclaimers.
+- `PROPOSAL_TEXT.md`: proposal-ready paragraph with required disclaimer.
+- `figures/real-lucas-observed-vs-predicted.png`
+- `figures/real-lucas-country-transfer.png`
+- `figures/real-lucas-conformal-calibration.png`
