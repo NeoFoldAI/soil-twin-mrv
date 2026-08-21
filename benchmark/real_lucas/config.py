@@ -8,6 +8,7 @@ DOCS_DIR = ROOT / "docs" / "real_benchmark"
 FIGURE_DIR = DOCS_DIR / "figures"
 B0_DOCS_DIR = DOCS_DIR / "b0_context_only"
 B1_DOCS_DIR = DOCS_DIR / "b1_environmental"
+B2_DOCS_DIR = DOCS_DIR / "b2_spatial_robust"
 
 SELECTED_COUNTRIES = {
     "ES": "Spain",

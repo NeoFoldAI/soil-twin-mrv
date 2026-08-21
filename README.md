@@ -125,6 +125,14 @@ PYTHONPATH=. .venv/bin/python -m benchmark.real_lucas.run_environmental_benchmar
 
 B1 joins ancillary variables by the official `Point_ID` / `POI` key and uses only deployment-available environmental/contextual covariates. Results are written under `docs/real_benchmark/`, with B0 preserved in `docs/real_benchmark/b0_context_only/` and B1 in `docs/real_benchmark/b1_environmental/`. If the raw LUCAS dataset is absent, the script writes explicit pending/missing-data reports and does not fabricate metrics.
 
+B2 performs nested spatial model, feature-family and target-transformation selection using only the frozen training partition, then evaluates once on the unchanged outer spatial test set:
+
+```bash
+PYTHONPATH=. .venv/bin/python -m benchmark.real_lucas.run_b2_spatial_robust
+```
+
+B2 results live in `docs/real_benchmark/b2_spatial_robust/`.
+
 ## Model and Uncertainty
 
 Model version: `SOC-RF-v0.2`

@@ -2,6 +2,7 @@ import pandas as pd
 import pytest
 
 from benchmark.real_lucas.ancillary import ancillary_audit, merge_ancillary, prepare_ancillary
+from benchmark.real_lucas.b2_spatial_robust import CLIMATE_CORE, feature_families
 from benchmark.real_lucas.config import B1_ENVIRONMENTAL_FEATURES
 from benchmark.real_lucas.features import accepted_features, agricultural_subset, leakage_table, normalise_lucas
 from benchmark.real_lucas.io import LucasDataMissing, find_primary_lucas_table
@@ -82,3 +83,35 @@ def test_ancillary_merge_uses_official_point_identifier_and_safe_features():
     assert pytest.approx(merged.loc[0, "Aspect_sin"], abs=1e-9) == 1.0
     assert audit.loc["POI", "status"] == "rejected"
     assert audit.loc["Natura2000_sitecode1", "status"] == "rejected"
+
+
+def test_b2_feature_families_are_predefined_and_compact():
+    df = pd.DataFrame({
+        "LC": ["B11", "B12"],
+        "LU": ["U111", "U112"],
+        "NUTS_0": ["ES", "DE"],
+        "NUTS_1": ["ES1", "DE1"],
+        "NUTS_2": ["ES11", "DE11"],
+        "NUTS_3": ["ES111", "DE111"],
+        "LC0_Desc": ["Cropland", "Grassland"],
+        "LC1_Desc": ["Cereals", "Pasture"],
+        "LU1_Desc": ["Agriculture", "Grazing"],
+        "_lat": [41.0, 52.0],
+        "_lon": [-3.0, 11.0],
+        "_country": ["ES", "DE"],
+        "_land_cover": ["Cropland", "Grassland"],
+        "_land_use": ["Agriculture", "Grazing"],
+        "Elevation_ancillary": [100.0, 200.0],
+        "Slope": [2.0, 8.0],
+        "Aspect_sin": [0.0, 1.0],
+        "Aspect_cos": [1.0, 0.0],
+        "Soil_Group": ["Cambisols", "Luvisols"],
+        "Soil_Code": ["CM", "LV"],
+        "BioGeo": ["Mediterranean", "Continental"],
+        **{f"BIO{i}": [float(i), float(i + 1)] for i in range(1, 20)},
+    })
+    families = feature_families(df)
+    assert set(CLIMATE_CORE) == {"BIO1", "BIO4", "BIO5", "BIO6", "BIO12", "BIO15", "BIO16", "BIO17"}
+    assert all(feature in families["F2_climate_core"] for feature in CLIMATE_CORE)
+    assert "BIO2" not in families["F2_climate_core"]
+    assert len([f for f in families["F5_full_b1"] if f.startswith("BIO")]) == 19

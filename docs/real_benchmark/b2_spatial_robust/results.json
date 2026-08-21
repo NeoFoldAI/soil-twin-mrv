@@ -1,0 +1,766 @@
+{
+  "benchmark_id": "B2_spatial_robust",
+  "selected": {
+    "feature_family": "F4_environmental_core",
+    "model_family": "random_forest",
+    "target": "raw",
+    "params": {
+      "n_estimators": 180,
+      "max_depth": null,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt"
+    },
+    "features": [
+      "LC",
+      "LU",
+      "NUTS_0",
+      "NUTS_1",
+      "NUTS_2",
+      "NUTS_3",
+      "LC0_Desc",
+      "LC1_Desc",
+      "LU1_Desc",
+      "_lat",
+      "_lon",
+      "_country",
+      "_land_cover",
+      "_land_use",
+      "Elevation_ancillary",
+      "Slope",
+      "Aspect_sin",
+      "Aspect_cos",
+      "BIO1",
+      "BIO4",
+      "BIO5",
+      "BIO6",
+      "BIO12",
+      "BIO15",
+      "BIO16",
+      "BIO17",
+      "Soil_Group",
+      "Soil_Code",
+      "BioGeo"
+    ],
+    "fold_metrics": [
+      {
+        "fold": 1,
+        "n": 811,
+        "mae": 10.0738,
+        "rmse": 24.1481,
+        "r2": 0.2269,
+        "median_absolute_error": 5.788,
+        "soc_min": 0.1,
+        "soc_max": 520.9
+      },
+      {
+        "fold": 2,
+        "n": 811,
+        "mae": 11.2926,
+        "rmse": 21.639,
+        "r2": 0.2959,
+        "median_absolute_error": 6.7254,
+        "soc_min": 0.5,
+        "soc_max": 291.3
+      },
+      {
+        "fold": 3,
+        "n": 811,
+        "mae": 11.1313,
+        "rmse": 30.4489,
+        "r2": 0.2085,
+        "median_absolute_error": 6.4175,
+        "soc_min": 0.3,
+        "soc_max": 505.9
+      }
+    ],
+    "mean_mae": 10.8326,
+    "mean_rmse": 25.412,
+    "mean_r2": 0.2438,
+    "mean_median_absolute_error": 6.3103,
+    "selection_rule": "Minimum inner spatial-CV RMSE, tie-broken by MAE then R2."
+  },
+  "outer_test": {
+    "n": 1694,
+    "mae": 9.9293,
+    "rmse": 25.5872,
+    "r2": 0.3017,
+    "median_absolute_error": 5.5796,
+    "soc_min": 0.2,
+    "soc_max": 534.8,
+    "conformal": {
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.9581,
+      "mean_interval_width": 56.7824,
+      "median_interval_width": 56.7824,
+      "calibration_samples": 853
+    },
+    "outer_split": {
+      "train_n": 2433,
+      "calibration_n": 853,
+      "test_n": 1694
+    }
+  },
+  "leave_one_country_out": {
+    "ES": {
+      "country": "Spain",
+      "n": 2413,
+      "mae": 10.4586,
+      "rmse": 16.4061,
+      "r2": 0.2175,
+      "median_absolute_error": 8.6375,
+      "soc_min": 0.1,
+      "soc_max": 406.1
+    },
+    "PT": {
+      "country": "Portugal",
+      "n": 203,
+      "mae": 9.9974,
+      "rmse": 12.407,
+      "r2": 0.2292,
+      "median_absolute_error": 8.3284,
+      "soc_min": 3.2,
+      "soc_max": 75.4
+    },
+    "AT": {
+      "country": "Austria",
+      "n": 285,
+      "mae": 14.8928,
+      "rmse": 29.3171,
+      "r2": 0.1784,
+      "median_absolute_error": 8.6627,
+      "soc_min": 4.0,
+      "soc_max": 291.3
+    },
+    "DE": {
+      "country": "Germany",
+      "n": 1226,
+      "mae": 17.0691,
+      "rmse": 43.2797,
+      "r2": 0.0856,
+      "median_absolute_error": 11.3205,
+      "soc_min": 4.7,
+      "soc_max": 534.8
+    },
+    "RO": {
+      "country": "Romania",
+      "n": 811,
+      "mae": 11.2426,
+      "rmse": 17.4419,
+      "r2": -0.2647,
+      "median_absolute_error": 9.1184,
+      "soc_min": 1.4,
+      "soc_max": 354.7
+    },
+    "SI": {
+      "country": "Slovenia",
+      "n": 42,
+      "mae": 11.1986,
+      "rmse": 15.9852,
+      "r2": 0.4019,
+      "median_absolute_error": 6.8855,
+      "soc_min": 8.5,
+      "soc_max": 92.5
+    },
+    "macro_average": {
+      "mae": 12.4765,
+      "rmse": 22.4728,
+      "r2": 0.1413,
+      "median_absolute_error": 8.8255
+    }
+  },
+  "stratified_diagnostics": {
+    "soc_range": [
+      {
+        "group": "lower_SOC",
+        "n": 498,
+        "mae": 6.6398,
+        "rmse": 8.1587,
+        "r2": -10.5525,
+        "median_absolute_error": 5.8372,
+        "soc_min": 0.2,
+        "soc_max": 11.1
+      },
+      {
+        "group": "medium_SOC",
+        "n": 642,
+        "mae": 5.0258,
+        "rmse": 7.3939,
+        "r2": -8.1727,
+        "median_absolute_error": 3.4509,
+        "soc_min": 11.2,
+        "soc_max": 19.7
+      },
+      {
+        "group": "high_SOC",
+        "n": 554,
+        "mae": 18.5685,
+        "rmse": 43.3444,
+        "r2": 0.1657,
+        "median_absolute_error": 9.0517,
+        "soc_min": 19.8,
+        "soc_max": 534.8
+      }
+    ],
+    "country": [
+      {
+        "group": "AT",
+        "n": 39,
+        "mae": 17.7441,
+        "rmse": 22.701,
+        "r2": 0.0346,
+        "median_absolute_error": 13.6427,
+        "soc_min": 6.4,
+        "soc_max": 139.4
+      },
+      {
+        "group": "DE",
+        "n": 468,
+        "mae": 16.3092,
+        "rmse": 42.6202,
+        "r2": 0.2822,
+        "median_absolute_error": 6.9906,
+        "soc_min": 4.8,
+        "soc_max": 534.8
+      },
+      {
+        "group": "ES",
+        "n": 792,
+        "mae": 6.4855,
+        "rmse": 10.6017,
+        "r2": 0.3385,
+        "median_absolute_error": 4.473,
+        "soc_min": 0.2,
+        "soc_max": 127.8
+      },
+      {
+        "group": "PT",
+        "n": 61,
+        "mae": 6.2837,
+        "rmse": 9.0273,
+        "r2": -0.07,
+        "median_absolute_error": 4.0863,
+        "soc_min": 3.4,
+        "soc_max": 50.0
+      },
+      {
+        "group": "RO",
+        "n": 327,
+        "mae": 8.6059,
+        "rmse": 20.7143,
+        "r2": 0.0354,
+        "median_absolute_error": 6.3067,
+        "soc_min": 1.4,
+        "soc_max": 354.7
+      },
+      {
+        "group": "SI",
+        "n": 7,
+        "mae": 23.0774,
+        "rmse": 25.5142,
+        "r2": -0.0033,
+        "median_absolute_error": 17.8537,
+        "soc_min": 21.0,
+        "soc_max": 87.2
+      }
+    ],
+    "land_cover": [
+      {
+        "group": "Bareland",
+        "n": 28,
+        "mae": 10.6703,
+        "rmse": 14.7436,
+        "r2": -4.8325,
+        "median_absolute_error": 6.7968,
+        "soc_min": 4.1,
+        "soc_max": 28.1
+      },
+      {
+        "group": "Cropland",
+        "n": 1156,
+        "mae": 6.2311,
+        "rmse": 11.8945,
+        "r2": 0.1137,
+        "median_absolute_error": 4.5166,
+        "soc_min": 0.2,
+        "soc_max": 293.4
+      },
+      {
+        "group": "Grassland",
+        "n": 476,
+        "mae": 18.5011,
+        "rmse": 44.0516,
+        "r2": 0.2514,
+        "median_absolute_error": 9.9249,
+        "soc_min": 1.4,
+        "soc_max": 534.8
+      },
+      {
+        "group": "Shrubland",
+        "n": 27,
+        "mae": 13.533,
+        "rmse": 15.8584,
+        "r2": 0.2025,
+        "median_absolute_error": 11.7845,
+        "soc_min": 2.8,
+        "soc_max": 61.0
+      }
+    ],
+    "soil_group": [
+      {
+        "group": "Calcisols",
+        "n": 372,
+        "mae": 5.7847,
+        "rmse": 9.0039,
+        "r2": 0.0764,
+        "median_absolute_error": 4.4734,
+        "soc_min": 0.2,
+        "soc_max": 108.2
+      },
+      {
+        "group": "Cambisols",
+        "n": 249,
+        "mae": 9.668,
+        "rmse": 20.1536,
+        "r2": 0.2278,
+        "median_absolute_error": 6.8931,
+        "soc_min": 3.7,
+        "soc_max": 319.6
+      },
+      {
+        "group": "Chernozems",
+        "n": 92,
+        "mae": 5.8053,
+        "rmse": 7.8728,
+        "r2": -0.092,
+        "median_absolute_error": 4.2418,
+        "soc_min": 1.4,
+        "soc_max": 54.3
+      },
+      {
+        "group": "Fluvisols",
+        "n": 25,
+        "mae": 58.7421,
+        "rmse": 92.1601,
+        "r2": 0.2641,
+        "median_absolute_error": 19.1225,
+        "soc_min": 9.2,
+        "soc_max": 350.8
+      },
+      {
+        "group": "Fluvisols, undifferentiated",
+        "n": 148,
+        "mae": 10.2143,
+        "rmse": 29.578,
+        "r2": 0.0962,
+        "median_absolute_error": 5.4701,
+        "soc_min": 2.0,
+        "soc_max": 354.7
+      },
+      {
+        "group": "Gypsisols",
+        "n": 87,
+        "mae": 6.2081,
+        "rmse": 10.4062,
+        "r2": -0.0742,
+        "median_absolute_error": 4.5125,
+        "soc_min": 4.8,
+        "soc_max": 85.0
+      },
+      {
+        "group": "Leptosols",
+        "n": 127,
+        "mae": 12.3124,
+        "rmse": 18.6403,
+        "r2": 0.2813,
+        "median_absolute_error": 7.1046,
+        "soc_min": 4.0,
+        "soc_max": 127.8
+      },
+      {
+        "group": "Luvisols",
+        "n": 213,
+        "mae": 12.0348,
+        "rmse": 29.8433,
+        "r2": 0.1892,
+        "median_absolute_error": 7.3963,
+        "soc_min": 4.7,
+        "soc_max": 302.3
+      },
+      {
+        "group": "Podzols",
+        "n": 70,
+        "mae": 12.2263,
+        "rmse": 22.3428,
+        "r2": 0.455,
+        "median_absolute_error": 5.8401,
+        "soc_min": 6.0,
+        "soc_max": 215.3
+      },
+      {
+        "group": "Regosols",
+        "n": 121,
+        "mae": 5.2358,
+        "rmse": 7.1121,
+        "r2": 0.0247,
+        "median_absolute_error": 3.5966,
+        "soc_min": 2.1,
+        "soc_max": 38.5
+      },
+      {
+        "group": "Umbrisols",
+        "n": 21,
+        "mae": 14.9772,
+        "rmse": 19.0029,
+        "r2": 0.2931,
+        "median_absolute_error": 9.5788,
+        "soc_min": 2.8,
+        "soc_max": 106.6
+      },
+      {
+        "group": "Vertisols",
+        "n": 65,
+        "mae": 5.3881,
+        "rmse": 8.3786,
+        "r2": -0.4293,
+        "median_absolute_error": 3.1053,
+        "soc_min": 3.9,
+        "soc_max": 50.0
+      }
+    ],
+    "soc_range_thresholds": [
+      {
+        "lower_medium": 11.1,
+        "medium_high": 19.7
+      }
+    ]
+  },
+  "feature_importance": [
+    {
+      "feature": "_land_cover",
+      "importance": 0.070196
+    },
+    {
+      "feature": "BIO12",
+      "importance": 0.061598
+    },
+    {
+      "feature": "Elevation_ancillary",
+      "importance": 0.059405
+    },
+    {
+      "feature": "LC0_Desc",
+      "importance": 0.058195
+    },
+    {
+      "feature": "Slope",
+      "importance": 0.054877
+    },
+    {
+      "feature": "BIO17",
+      "importance": 0.053227
+    },
+    {
+      "feature": "BioGeo",
+      "importance": 0.052
+    },
+    {
+      "feature": "BIO5",
+      "importance": 0.047558
+    },
+    {
+      "feature": "_lat",
+      "importance": 0.043325
+    },
+    {
+      "feature": "NUTS_2",
+      "importance": 0.042834
+    },
+    {
+      "feature": "NUTS_1",
+      "importance": 0.041115
+    },
+    {
+      "feature": "BIO1",
+      "importance": 0.040052
+    },
+    {
+      "feature": "BIO16",
+      "importance": 0.039058
+    },
+    {
+      "feature": "Soil_Group",
+      "importance": 0.035557
+    },
+    {
+      "feature": "BIO4",
+      "importance": 0.034967
+    },
+    {
+      "feature": "LC",
+      "importance": 0.034335
+    },
+    {
+      "feature": "LC1_Desc",
+      "importance": 0.034237
+    },
+    {
+      "feature": "_lon",
+      "importance": 0.032972
+    },
+    {
+      "feature": "Aspect_cos",
+      "importance": 0.027039
+    },
+    {
+      "feature": "BIO15",
+      "importance": 0.024987
+    },
+    {
+      "feature": "BIO6",
+      "importance": 0.024731
+    },
+    {
+      "feature": "Soil_Code",
+      "importance": 0.022214
+    },
+    {
+      "feature": "NUTS_3",
+      "importance": 0.020617
+    },
+    {
+      "feature": "Aspect_sin",
+      "importance": 0.019156
+    },
+    {
+      "feature": "_country",
+      "importance": 0.012883
+    },
+    {
+      "feature": "NUTS_0",
+      "importance": 0.012862
+    },
+    {
+      "feature": "_land_use",
+      "importance": 1e-06
+    },
+    {
+      "feature": "LU1_Desc",
+      "importance": 0.0
+    },
+    {
+      "feature": "LU",
+      "importance": 0.0
+    }
+  ],
+  "feature_families": {
+    "F0_context_baseline": [
+      "LC",
+      "LU",
+      "NUTS_0",
+      "NUTS_1",
+      "NUTS_2",
+      "NUTS_3",
+      "LC0_Desc",
+      "LC1_Desc",
+      "LU1_Desc",
+      "_lat",
+      "_lon",
+      "_country",
+      "_land_cover",
+      "_land_use"
+    ],
+    "F1_topography": [
+      "LC",
+      "LU",
+      "NUTS_0",
+      "NUTS_1",
+      "NUTS_2",
+      "NUTS_3",
+      "LC0_Desc",
+      "LC1_Desc",
+      "LU1_Desc",
+      "_lat",
+      "_lon",
+      "_country",
+      "_land_cover",
+      "_land_use",
+      "Elevation_ancillary",
+      "Slope",
+      "Aspect_sin",
+      "Aspect_cos"
+    ],
+    "F2_climate_core": [
+      "LC",
+      "LU",
+      "NUTS_0",
+      "NUTS_1",
+      "NUTS_2",
+      "NUTS_3",
+      "LC0_Desc",
+      "LC1_Desc",
+      "LU1_Desc",
+      "_lat",
+      "_lon",
+      "_country",
+      "_land_cover",
+      "_land_use",
+      "BIO1",
+      "BIO4",
+      "BIO5",
+      "BIO6",
+      "BIO12",
+      "BIO15",
+      "BIO16",
+      "BIO17"
+    ],
+    "F3_topography_climate_core": [
+      "LC",
+      "LU",
+      "NUTS_0",
+      "NUTS_1",
+      "NUTS_2",
+      "NUTS_3",
+      "LC0_Desc",
+      "LC1_Desc",
+      "LU1_Desc",
+      "_lat",
+      "_lon",
+      "_country",
+      "_land_cover",
+      "_land_use",
+      "Elevation_ancillary",
+      "Slope",
+      "Aspect_sin",
+      "Aspect_cos",
+      "BIO1",
+      "BIO4",
+      "BIO5",
+      "BIO6",
+      "BIO12",
+      "BIO15",
+      "BIO16",
+      "BIO17"
+    ],
+    "F4_environmental_core": [
+      "LC",
+      "LU",
+      "NUTS_0",
+      "NUTS_1",
+      "NUTS_2",
+      "NUTS_3",
+      "LC0_Desc",
+      "LC1_Desc",
+      "LU1_Desc",
+      "_lat",
+      "_lon",
+      "_country",
+      "_land_cover",
+      "_land_use",
+      "Elevation_ancillary",
+      "Slope",
+      "Aspect_sin",
+      "Aspect_cos",
+      "BIO1",
+      "BIO4",
+      "BIO5",
+      "BIO6",
+      "BIO12",
+      "BIO15",
+      "BIO16",
+      "BIO17",
+      "Soil_Group",
+      "Soil_Code",
+      "BioGeo"
+    ],
+    "F5_full_b1": [
+      "LC",
+      "LU",
+      "NUTS_0",
+      "NUTS_1",
+      "NUTS_2",
+      "NUTS_3",
+      "LC0_Desc",
+      "LC1_Desc",
+      "LU1_Desc",
+      "_lat",
+      "_lon",
+      "_country",
+      "_land_cover",
+      "_land_use",
+      "CLIMA_Cod",
+      "Elevation_ancillary",
+      "Slope",
+      "Aspect_sin",
+      "Aspect_cos",
+      "BioGeo",
+      "Soil_Group",
+      "Soil_Code",
+      "AlpsConv",
+      "Natura2000_present",
+      "BIO1",
+      "BIO2",
+      "BIO3",
+      "BIO4",
+      "BIO5",
+      "BIO6",
+      "BIO7",
+      "BIO8",
+      "BIO9",
+      "BIO10",
+      "BIO11",
+      "BIO12",
+      "BIO13",
+      "BIO14",
+      "BIO15",
+      "BIO16",
+      "BIO17",
+      "BIO18",
+      "BIO19"
+    ]
+  },
+  "selected_countries": {
+    "ES": "Spain",
+    "PT": "Portugal",
+    "AT": "Austria",
+    "DE": "Germany",
+    "RO": "Romania",
+    "SI": "Slovenia"
+  },
+  "outer_split_indices_note": "Uses benchmark.real_lucas.evaluate.split_train_cal_test with unchanged seeds and spatial blocks.",
+  "selection_note": "Feature family, model family, hyperparameters and raw/log target were selected using the frozen training partition only.",
+  "comparison": [
+    {
+      "benchmark": "B0 context-only",
+      "n": 1694,
+      "mae": 10.365,
+      "rmse": 24.6572,
+      "r2": 0.3515,
+      "median_absolute_error": 5.5483,
+      "soc_min": 0.2,
+      "soc_max": 534.8,
+      "coverage": 0.9681
+    },
+    {
+      "benchmark": "B1 environmental",
+      "n": 1694,
+      "mae": 10.2341,
+      "rmse": 25.3737,
+      "r2": 0.3133,
+      "median_absolute_error": 5.6739,
+      "soc_min": 0.2,
+      "soc_max": 534.8,
+      "coverage": 0.9575
+    },
+    {
+      "benchmark": "B2 spatial robust",
+      "n": 1694,
+      "mae": 9.9293,
+      "rmse": 25.5872,
+      "r2": 0.3017,
+      "median_absolute_error": 5.5796,
+      "soc_min": 0.2,
+      "soc_max": 534.8,
+      "coverage": 0.9581
+    }
+  ]
+}
