@@ -4,6 +4,12 @@
 
 SoilTwin-MRV is an evaluator-ready demonstrator developed by **Neofold AI Ltd.** as a technology concept relevant to the TRAILS4SOIL MRV Open Call. It is not a production agricultural platform and does not claim scientifically validated SOC prediction performance.
 
+## Project Overview
+
+![SoilTwin-MRV project overview](docs/screenshots/soil-twin-mrv-overview.png)
+
+Ground measurements remain the calibration anchor: SoilTwin-MRV uses AI to augment monitoring between sampling events while preserving uncertainty, provenance and MRV traceability.
+
 ## What SoilTwin-MRV Demonstrates
 
 - Multimodal environmental-data harmonisation through a canonical observation schema.
