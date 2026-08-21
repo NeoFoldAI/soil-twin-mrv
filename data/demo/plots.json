@@ -1,0 +1,432 @@
+[
+  {
+    "plot_id":"LL1-ES-01",
+    "site_id":"LL1-IBERIA",
+    "region":"LL1 Spain \/ Portugal",
+    "farm_name":"Synthetic demonstration site - Iberia A",
+    "latitude":41.62,
+    "longitude":1.74,
+    "crop_type":"Wheat",
+    "area_ha":18.4,
+    "soil_type":"Luvisol",
+    "management_practice":"cover cropping",
+    "recap_practice":"cover cropping",
+    "intervention_date":"2025-10-01",
+    "living_lab_group":"LL1",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            1.731,
+            41.611
+          ],
+          [
+            1.749,
+            41.611
+          ],
+          [
+            1.749,
+            41.629
+          ],
+          [
+            1.731,
+            41.629
+          ],
+          [
+            1.731,
+            41.611
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL1-PT-02",
+    "site_id":"LL1-IBERIA",
+    "region":"LL1 Spain \/ Portugal",
+    "farm_name":"Synthetic demonstration site - Iberia B",
+    "latitude":38.63,
+    "longitude":-7.92,
+    "crop_type":"Maize",
+    "area_ha":14.2,
+    "soil_type":"Cambisol",
+    "management_practice":"conventional tillage",
+    "recap_practice":null,
+    "intervention_date":null,
+    "living_lab_group":"LL1",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            -7.929,
+            38.621
+          ],
+          [
+            -7.911,
+            38.621
+          ],
+          [
+            -7.911,
+            38.639
+          ],
+          [
+            -7.929,
+            38.639
+          ],
+          [
+            -7.929,
+            38.621
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL2-AT-01",
+    "site_id":"LL2-AUSTRIA",
+    "region":"LL2 Austria",
+    "farm_name":"Synthetic demonstration site - Austria A",
+    "latitude":48.21,
+    "longitude":15.62,
+    "crop_type":"Wheat",
+    "area_ha":16.7,
+    "soil_type":"Cambisol",
+    "management_practice":"reduced tillage",
+    "recap_practice":"reduced tillage",
+    "intervention_date":"2025-03-01",
+    "living_lab_group":"LL2",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            15.611,
+            48.201
+          ],
+          [
+            15.629,
+            48.201
+          ],
+          [
+            15.629,
+            48.219
+          ],
+          [
+            15.611,
+            48.219
+          ],
+          [
+            15.611,
+            48.201
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL2-AT-02",
+    "site_id":"LL2-AUSTRIA",
+    "region":"LL2 Austria",
+    "farm_name":"Synthetic demonstration site - Austria B",
+    "latitude":47.82,
+    "longitude":16.21,
+    "crop_type":"Barley",
+    "area_ha":12.9,
+    "soil_type":"Luvisol",
+    "management_practice":"crop rotation",
+    "recap_practice":"diverse crop rotation",
+    "intervention_date":"2025-02-01",
+    "living_lab_group":"LL2",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            16.201,
+            47.811
+          ],
+          [
+            16.219,
+            47.811
+          ],
+          [
+            16.219,
+            47.829
+          ],
+          [
+            16.201,
+            47.829
+          ],
+          [
+            16.201,
+            47.811
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL3-DE-01",
+    "site_id":"LL3-GERMANY",
+    "region":"LL3 Germany",
+    "farm_name":"Synthetic demonstration site - Germany A",
+    "latitude":51.28,
+    "longitude":11.35,
+    "crop_type":"Sugar beet",
+    "area_ha":22.1,
+    "soil_type":"Gleysol",
+    "management_practice":"organic amendment",
+    "recap_practice":"compost amendment",
+    "intervention_date":"2025-04-01",
+    "living_lab_group":"LL3",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            11.341,
+            51.271
+          ],
+          [
+            11.359,
+            51.271
+          ],
+          [
+            11.359,
+            51.289
+          ],
+          [
+            11.341,
+            51.289
+          ],
+          [
+            11.341,
+            51.271
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL3-DE-02",
+    "site_id":"LL3-GERMANY",
+    "region":"LL3 Germany",
+    "farm_name":"Synthetic demonstration site - Germany B",
+    "latitude":52.15,
+    "longitude":10.56,
+    "crop_type":"Wheat",
+    "area_ha":19.6,
+    "soil_type":"Cambisol",
+    "management_practice":"conventional tillage",
+    "recap_practice":null,
+    "intervention_date":null,
+    "living_lab_group":"LL3",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            10.551,
+            52.141
+          ],
+          [
+            10.569,
+            52.141
+          ],
+          [
+            10.569,
+            52.159
+          ],
+          [
+            10.551,
+            52.159
+          ],
+          [
+            10.551,
+            52.141
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL4-RO-01",
+    "site_id":"LL4-ROMANIA",
+    "region":"LL4 Romania",
+    "farm_name":"Synthetic demonstration site - Romania A",
+    "latitude":44.42,
+    "longitude":26.12,
+    "crop_type":"Maize",
+    "area_ha":24.8,
+    "soil_type":"Chernozem",
+    "management_practice":"cover cropping",
+    "recap_practice":"cover cropping",
+    "intervention_date":"2025-11-01",
+    "living_lab_group":"LL4",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            26.111,
+            44.411
+          ],
+          [
+            26.129,
+            44.411
+          ],
+          [
+            26.129,
+            44.429
+          ],
+          [
+            26.111,
+            44.429
+          ],
+          [
+            26.111,
+            44.411
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL4-RO-02",
+    "site_id":"LL4-ROMANIA",
+    "region":"LL4 Romania",
+    "farm_name":"Synthetic demonstration site - Romania B",
+    "latitude":46.77,
+    "longitude":23.59,
+    "crop_type":"Sunflower",
+    "area_ha":17.5,
+    "soil_type":"Luvisol",
+    "management_practice":"reduced tillage",
+    "recap_practice":"reduced tillage",
+    "intervention_date":"2025-05-01",
+    "living_lab_group":"LL4",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            23.581,
+            46.761
+          ],
+          [
+            23.599,
+            46.761
+          ],
+          [
+            23.599,
+            46.779
+          ],
+          [
+            23.581,
+            46.779
+          ],
+          [
+            23.581,
+            46.761
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL5-SI-01",
+    "site_id":"LL5-SLOVENIA",
+    "region":"LL5 Slovenia",
+    "farm_name":"Synthetic demonstration site - Slovenia A",
+    "latitude":46.05,
+    "longitude":14.5,
+    "crop_type":"Barley",
+    "area_ha":11.8,
+    "soil_type":"Fluvisol",
+    "management_practice":"organic amendment",
+    "recap_practice":"compost amendment",
+    "intervention_date":"2025-06-01",
+    "living_lab_group":"LL5",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            14.491,
+            46.041
+          ],
+          [
+            14.509,
+            46.041
+          ],
+          [
+            14.509,
+            46.059
+          ],
+          [
+            14.491,
+            46.059
+          ],
+          [
+            14.491,
+            46.041
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "plot_id":"LL5-SI-02",
+    "site_id":"LL5-SLOVENIA",
+    "region":"LL5 Slovenia",
+    "farm_name":"Synthetic demonstration site - Slovenia B",
+    "latitude":46.23,
+    "longitude":15.27,
+    "crop_type":"Sugar beet",
+    "area_ha":15.0,
+    "soil_type":"Cambisol",
+    "management_practice":"conventional tillage",
+    "recap_practice":null,
+    "intervention_date":null,
+    "living_lab_group":"LL5",
+    "site_notice":"Synthetic demonstration site - not an actual TRAILS4SOIL experimental farm.",
+    "geometry":{
+      "type":"Polygon",
+      "coordinates":[
+        [
+          [
+            15.261,
+            46.221
+          ],
+          [
+            15.279,
+            46.221
+          ],
+          [
+            15.279,
+            46.239
+          ],
+          [
+            15.261,
+            46.239
+          ],
+          [
+            15.261,
+            46.221
+          ]
+        ]
+      ]
+    }
+  }
+]

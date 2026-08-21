@@ -1,0 +1,202 @@
+[
+  {
+    "record_id":"MRV-LL1-ES-01-2026-08",
+    "plot_id":"LL1-ES-01",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":3.066,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.197,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"cover cropping"
+    }
+  },
+  {
+    "record_id":"MRV-LL1-PT-02-2026-08",
+    "plot_id":"LL1-PT-02",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":2.904,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.237,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"conventional tillage"
+    }
+  },
+  {
+    "record_id":"MRV-LL2-AT-01-2026-08",
+    "plot_id":"LL2-AT-01",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":3.188,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.164,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"reduced tillage"
+    }
+  },
+  {
+    "record_id":"MRV-LL2-AT-02-2026-08",
+    "plot_id":"LL2-AT-02",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":2.807,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.139,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"crop rotation"
+    }
+  },
+  {
+    "record_id":"MRV-LL3-DE-01-2026-08",
+    "plot_id":"LL3-DE-01",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":3.094,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.102,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"organic amendment"
+    }
+  },
+  {
+    "record_id":"MRV-LL3-DE-02-2026-08",
+    "plot_id":"LL3-DE-02",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":3.115,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.253,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"conventional tillage"
+    }
+  },
+  {
+    "record_id":"MRV-LL4-RO-01-2026-08",
+    "plot_id":"LL4-RO-01",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":2.907,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.102,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"cover cropping"
+    }
+  },
+  {
+    "record_id":"MRV-LL4-RO-02-2026-08",
+    "plot_id":"LL4-RO-02",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":2.295,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.146,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"reduced tillage"
+    }
+  },
+  {
+    "record_id":"MRV-LL5-SI-01-2026-08",
+    "plot_id":"LL5-SI-01",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":3.173,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.125,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"organic amendment"
+    }
+  },
+  {
+    "record_id":"MRV-LL5-SI-02-2026-08",
+    "plot_id":"LL5-SI-02",
+    "timestamp":"2026-08-01",
+    "indicator":"Soil Organic Carbon",
+    "value":2.724,
+    "unit":"%",
+    "method":"AI multimodal estimation",
+    "source":"synthetic_demo + model_estimate",
+    "model_version":"SOC-RF-v0.2",
+    "uncertainty":0.141,
+    "quality_flag":"demo_synthetic_not_regulatory",
+    "confidence":"Moderate",
+    "evidence":{
+      "ground_observation_available":false,
+      "satellite_data":"demo Sentinel-type bands",
+      "weather_data":"synthetic monthly weather",
+      "management_data":"conventional tillage"
+    }
+  }
+]
