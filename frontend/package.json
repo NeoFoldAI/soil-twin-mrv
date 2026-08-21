@@ -10,18 +10,19 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.7",
-    "typescript": "^5.7.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "lucide-react": "^0.468.0",
-    "leaflet": "^1.9.4",
     "react-leaflet": "^5.0.0",
-    "recharts": "^2.15.0"
+    "recharts": "^2.15.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.15",
     "@types/react": "^19.0.2",
-    "@types/react-dom": "^19.0.2"
+    "@types/react-dom": "^19.0.2",
+    "playwright": "^1.62.1"
   }
 }

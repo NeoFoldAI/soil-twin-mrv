@@ -12,6 +12,15 @@ export function DigitalSoilTwin({ plot, twin, timeseries, provenance }: { plot?:
           <span className="eyebrow">Digital Soil Twin</span>
           <h2>{plot?.plot_id} · {plot?.farm_name}</h2>
           <p>Measured SOC points are shown separately from AI estimated trajectory and uncertainty. This view is designed for traceable interpretation, not regulatory certification.</p>
+          <div className="hero-facts">
+            <span>{plot?.region}</span>
+            <span>{plot?.crop_type}</span>
+            <span>{plot?.soil_type}</span>
+            <span>{plot?.area_ha} ha</span>
+            <span>{plot?.management_practice}</span>
+            {plot?.recap_practice && <span>ReCAP: {plot.recap_practice}</span>}
+          </div>
+          <p className="site-note">{plot?.site_notice}</p>
         </div>
         <div className="soc-reading">
           <span>SOC estimate</span>
@@ -35,8 +44,8 @@ export function DigitalSoilTwin({ plot, twin, timeseries, provenance }: { plot?:
       <section className="panel">
         <h2>Ground-Observation Anchoring</h2>
         <dl className="facts">
-          <dt>Latest measured SOC</dt><dd>{fmt.pct(latest?.soc_measured)}</dd>
-          <dt>Last observed SOC anchor</dt><dd>{fmt.pct(latest?.last_observed_soc)}</dd>
+          <dt>Latest ground SOC anchor</dt><dd>{fmt.pct(latest?.last_observed_soc)}</dd>
+          <dt>Current-month ground SOC</dt><dd>{fmt.pct(latest?.soc_measured)}</dd>
           <dt>Days since calibration</dt><dd>{twin?.days_since_last_ground_observation ?? "No ground observation"}</dd>
           <dt>Ground observations</dt><dd>{twin?.ground_observation_count}</dd>
           <dt>Model version</dt><dd>{twin?.model_version}</dd>

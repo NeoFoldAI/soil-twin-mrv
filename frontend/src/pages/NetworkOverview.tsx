@@ -18,7 +18,7 @@ export function NetworkOverview({ plots, summary, selectedPlotId, selectedTwin, 
     <main className="page">
       <Notice text={summary.dataset_notice} />
       <div className="kpi-grid">
-        <KpiCard label="Monitored plots" value={summary.monitored_plots} detail="2-3 demo regions" />
+        <KpiCard label="Monitored plots" value={summary.monitored_plots} detail="5 synthetic LL-type regions" />
         <KpiCard label="Total area" value={`${summary.total_area_ha} ha`} detail="Synthetic plot network" />
         <KpiCard label="Recent ground support" value={summary.plots_with_recent_ground_measurements} detail="Latest MRV records" />
         <KpiCard label="Mean SOC" value={fmt.pct(summary.mean_soc)} detail="Observed or estimated" />

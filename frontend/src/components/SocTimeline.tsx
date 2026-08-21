@@ -17,7 +17,7 @@ export function SocTimeline({ data }: { data: TimeSeriesRecord[] }) {
       <ComposedChart data={chartData} margin={{ top: 12, right: 22, left: 0, bottom: 0 }}>
         <CartesianGrid stroke="#e5e7eb" vertical={false} />
         <XAxis dataKey="date" minTickGap={32} />
-        <YAxis domain={["dataMin - 0.2", "dataMax + 0.2"]} tickFormatter={(v) => `${v}%`} />
+        <YAxis width={84} domain={["dataMin - 0.2", "dataMax + 0.2"]} tickFormatter={(v) => `${Number(v).toFixed(2)}%`} />
         <Tooltip formatter={(value) => (typeof value === "number" ? value.toFixed(3) : value)} />
         <Legend />
         <Area dataKey="upper" name="Upper uncertainty bound" stroke="none" fill="#dbeafe" fillOpacity={0.55} />

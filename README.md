@@ -128,6 +128,14 @@ Capture screenshots into `docs/screenshots/`:
 6. Multi-Site Scalability
 7. Evidence Chain on the Digital Soil Twin page
 
+## Demonstrator Screenshots
+
+The proposal-ready screenshot set is available in [`docs/screenshots/proposal/`](docs/screenshots/proposal/), with captions and figure-selection notes for the TRAILS4SOIL MRV provider proposal.
+
+![Digital Soil Twin demonstrator](docs/screenshots/proposal/01-digital-soil-twin.png)
+
+![Traceable MRV evidence view](docs/screenshots/proposal/03-mrv-evidence-chain.png)
+
 ## Docker
 
 ```bash
