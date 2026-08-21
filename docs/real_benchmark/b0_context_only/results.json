@@ -1,0 +1,171 @@
+{
+  "status": "computed",
+  "soc_unit": "g kg-1 organic carbon, as documented for LUCAS 2015 TOPSOIL OC",
+  "features_used": [
+    "LC",
+    "LU",
+    "NUTS_0",
+    "NUTS_1",
+    "NUTS_2",
+    "NUTS_3",
+    "LC0_Desc",
+    "LC1_Desc",
+    "LU1_Desc",
+    "_lat",
+    "_lon",
+    "_country",
+    "_land_cover",
+    "_land_use"
+  ],
+  "spatial_holdout": {
+    "global_median": {
+      "n": 1694,
+      "mae": 11.4669,
+      "rmse": 31.3179,
+      "r2": -0.0461,
+      "median_absolute_error": 5.7,
+      "soc_min": 0.2,
+      "soc_max": 534.8
+    },
+    "country_median": {
+      "n": 1694,
+      "mae": 10.89,
+      "rmse": 30.7342,
+      "r2": -0.0075,
+      "median_absolute_error": 5.2,
+      "soc_min": 0.2,
+      "soc_max": 534.8
+    },
+    "random_forest": {
+      "n": 1694,
+      "mae": 10.365,
+      "rmse": 24.6572,
+      "r2": 0.3515,
+      "median_absolute_error": 5.5483,
+      "soc_min": 0.2,
+      "soc_max": 534.8
+    },
+    "gradient_boosting": {
+      "n": 1694,
+      "mae": 10.4264,
+      "rmse": 26.6764,
+      "r2": 0.241,
+      "median_absolute_error": 5.8502,
+      "soc_min": 0.2,
+      "soc_max": 534.8
+    },
+    "conformal": {
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.9681,
+      "mean_interval_width": 70.5774,
+      "median_interval_width": 70.5774,
+      "calibration_samples": 853
+    }
+  },
+  "leave_one_country_out": {
+    "ES": {
+      "country": "Spain",
+      "n": 2413,
+      "mae": 9.003,
+      "rmse": 16.969,
+      "r2": 0.1628,
+      "median_absolute_error": 5.4302,
+      "soc_min": 0.1,
+      "soc_max": 406.1
+    },
+    "PT": {
+      "country": "Portugal",
+      "n": 203,
+      "mae": 8.8315,
+      "rmse": 12.7053,
+      "r2": 0.1917,
+      "median_absolute_error": 6.7996,
+      "soc_min": 3.2,
+      "soc_max": 75.4
+    },
+    "AT": {
+      "country": "Austria",
+      "n": 285,
+      "mae": 16.4721,
+      "rmse": 29.6732,
+      "r2": 0.1583,
+      "median_absolute_error": 10.2644,
+      "soc_min": 4.0,
+      "soc_max": 291.3
+    },
+    "DE": {
+      "country": "Germany",
+      "n": 1226,
+      "mae": 15.5544,
+      "rmse": 42.9276,
+      "r2": 0.1004,
+      "median_absolute_error": 8.6989,
+      "soc_min": 4.7,
+      "soc_max": 534.8
+    },
+    "RO": {
+      "country": "Romania",
+      "n": 811,
+      "mae": 11.3261,
+      "rmse": 17.9142,
+      "r2": -0.3341,
+      "median_absolute_error": 8.9092,
+      "soc_min": 1.4,
+      "soc_max": 354.7
+    },
+    "SI": {
+      "country": "Slovenia",
+      "n": 42,
+      "mae": 16.0121,
+      "rmse": 22.6223,
+      "r2": -0.1978,
+      "median_absolute_error": 9.9073,
+      "soc_min": 8.5,
+      "soc_max": 92.5
+    },
+    "macro_average": {
+      "mae": 12.8665,
+      "rmse": 23.8019,
+      "r2": 0.0136,
+      "median_absolute_error": 8.3349
+    }
+  },
+  "raw_file_used": "data/external/lucas2015/LUCAS2015_topsoildata_20200323/LUCAS_Topsoil_2015_20200323-shapefile/LUCAS_Topsoil_2015_20200323.shp",
+  "selected_countries": {
+    "ES": "Spain",
+    "PT": "Portugal",
+    "AT": "Austria",
+    "DE": "Germany",
+    "RO": "Romania",
+    "SI": "Slovenia"
+  },
+  "raw_records": 21859,
+  "selected_country_records": 7936,
+  "primary_subset": "agricultural",
+  "primary_subset_records": 4980,
+  "agricultural_subset_rule": "Included records whose land-cover/use descriptions contain: cropland, arable, crop, cereals, maize, rice, permanent crop, orchard, vineyard, olive, agriculture, agricultural.",
+  "columns_detected": {
+    "soc": "OC",
+    "country": "NUTS_0",
+    "lat": "_lat",
+    "lon": "_lon",
+    "land_cover": "LC0_Desc",
+    "land_use": "LU1_Desc"
+  },
+  "country_counts": {
+    "AT": 543,
+    "DE": 1687,
+    "ES": 4027,
+    "PT": 447,
+    "RO": 1085,
+    "SI": 147
+  },
+  "agricultural_country_counts": {
+    "AT": 285,
+    "DE": 1226,
+    "ES": 2413,
+    "PT": 203,
+    "RO": 811,
+    "SI": 42
+  }
+}

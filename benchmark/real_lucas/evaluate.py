@@ -23,6 +23,7 @@ from .features import accepted_features, add_spatial_blocks
 class BenchmarkResult:
     metrics: dict
     predictions: pd.DataFrame
+    feature_importance: pd.DataFrame
 
 
 def metric_dict(y_true, y_pred) -> dict:
@@ -49,6 +50,32 @@ def model_pipeline(df: pd.DataFrame, features: list[str], family: str = "rf") ->
     else:
         model = RandomForestRegressor(n_estimators=250, min_samples_leaf=3, random_state=42, n_jobs=-1)
     return Pipeline([("pre", pre), ("model", model)])
+
+
+def aggregate_feature_importance(model: Pipeline, features: list[str]) -> pd.DataFrame:
+    estimator = model.named_steps["model"]
+    if not hasattr(estimator, "feature_importances_"):
+        return pd.DataFrame(columns=["feature", "importance"])
+    transformed = model.named_steps["pre"].get_feature_names_out()
+    rows = pd.DataFrame({
+        "transformed_feature": transformed,
+        "importance": estimator.feature_importances_,
+    })
+
+    def raw_feature(name: str) -> str:
+        stripped = name.split("__", 1)[-1]
+        for feature in sorted(features, key=len, reverse=True):
+            if stripped == feature or stripped.startswith(f"{feature}_"):
+                return feature
+        return stripped
+
+    rows["feature"] = rows["transformed_feature"].map(raw_feature)
+    return (
+        rows.groupby("feature", as_index=False)["importance"]
+        .sum()
+        .sort_values("importance", ascending=False)
+        .assign(importance=lambda d: d["importance"].round(6))
+    )
 
 
 def conformal_radius(y_cal, pred_cal, nominal: float = 0.95) -> float:
@@ -108,7 +135,7 @@ def evaluate_spatial_holdout(df: pd.DataFrame, features: list[str]) -> Benchmark
         "lower": lower,
         "upper": upper,
     })
-    return BenchmarkResult(metrics, predictions)
+    return BenchmarkResult(metrics, predictions, aggregate_feature_importance(rf, features))
 
 
 def evaluate_leave_one_country_out(df: pd.DataFrame, features: list[str]) -> dict:
@@ -134,7 +161,7 @@ def evaluate_leave_one_country_out(df: pd.DataFrame, features: list[str]) -> dic
     return rows
 
 
-def create_figures(spatial: BenchmarkResult, loco: dict) -> None:
+def create_figures(spatial: BenchmarkResult, loco: dict, figure_prefix: str = "real-lucas") -> None:
     FIGURE_DIR.mkdir(parents=True, exist_ok=True)
     pred = spatial.predictions
     plt.figure(figsize=(7, 6), dpi=220)
@@ -146,7 +173,7 @@ def create_figures(spatial: BenchmarkResult, loco: dict) -> None:
     plt.ylabel("Predicted SOC (g kg$^{-1}$)")
     plt.title("Independent retrospective benchmark - LUCAS Soil data")
     plt.tight_layout()
-    plt.savefig(FIGURE_DIR / "real-lucas-observed-vs-predicted.png")
+    plt.savefig(FIGURE_DIR / f"{figure_prefix}-observed-vs-predicted.png")
     plt.close()
 
     country_rows = [(k, v) for k, v in loco.items() if isinstance(v, dict) and "mae" in v and k != "macro_average"]
@@ -163,7 +190,7 @@ def create_figures(spatial: BenchmarkResult, loco: dict) -> None:
         plt.title("Leave-one-country-out transferability")
         plt.legend()
         plt.tight_layout()
-        plt.savefig(FIGURE_DIR / "real-lucas-country-transfer.png")
+        plt.savefig(FIGURE_DIR / f"{figure_prefix}-country-transfer.png")
         plt.close()
 
     conf = spatial.metrics["conformal"]
@@ -173,12 +200,16 @@ def create_figures(spatial: BenchmarkResult, loco: dict) -> None:
     plt.ylabel("Coverage")
     plt.title("Split conformal calibration diagnostic")
     plt.tight_layout()
-    plt.savefig(FIGURE_DIR / "real-lucas-conformal-calibration.png")
+    plt.savefig(FIGURE_DIR / f"{figure_prefix}-conformal-calibration.png")
     plt.close()
 
 
-def run_benchmark(df: pd.DataFrame) -> tuple[dict, list[str]]:
-    features = accepted_features(df)
+def run_benchmark(
+    df: pd.DataFrame,
+    features_override: list[str] | None = None,
+    figure_prefix: str = "real-lucas",
+) -> tuple[dict, list[str]]:
+    features = features_override or accepted_features(df)
     required = ["_lat", "_lon", "_country"]
     features = [f for f in features if f in df.columns and f != "_soc"]
     for r in required:
@@ -187,13 +218,14 @@ def run_benchmark(df: pd.DataFrame) -> tuple[dict, list[str]]:
     primary = df.dropna(subset=["_soc", "_lat", "_lon"]).copy()
     spatial = evaluate_spatial_holdout(primary, features)
     loco = evaluate_leave_one_country_out(primary, features)
-    create_figures(spatial, loco)
+    create_figures(spatial, loco, figure_prefix=figure_prefix)
     results = {
         "status": "computed",
         "soc_unit": "g kg-1 organic carbon, as documented for LUCAS 2015 TOPSOIL OC",
         "features_used": features,
         "spatial_holdout": spatial.metrics,
         "leave_one_country_out": loco,
+        "feature_importance": spatial.feature_importance.to_dict(orient="records"),
     }
     return results, features
 

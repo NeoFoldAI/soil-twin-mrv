@@ -117,7 +117,13 @@ Then run:
 PYTHONPATH=. .venv/bin/python -m benchmark.real_lucas.run_benchmark
 ```
 
-The benchmark produces dataset audit, leakage audit, spatial hold-out validation, leave-one-country-out transfer metrics, split conformal diagnostics, proposal text and figures under `docs/real_benchmark/`. If the raw LUCAS dataset is absent, the script writes explicit pending/missing-data reports and does not fabricate metrics.
+This context-only run is frozen as **B0** (`R2 = 0.3515`). If the official LUCAS 2015 ancillary environmental CSV is also present, run B1:
+
+```bash
+PYTHONPATH=. .venv/bin/python -m benchmark.real_lucas.run_environmental_benchmark
+```
+
+B1 joins ancillary variables by the official `Point_ID` / `POI` key and uses only deployment-available environmental/contextual covariates. Results are written under `docs/real_benchmark/`, with B0 preserved in `docs/real_benchmark/b0_context_only/` and B1 in `docs/real_benchmark/b1_environmental/`. If the raw LUCAS dataset is absent, the script writes explicit pending/missing-data reports and does not fabricate metrics.
 
 ## Model and Uncertainty
 
